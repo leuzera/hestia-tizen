@@ -1,0 +1,5 @@
+# WebAssembly on Samsung TV
+
+Samsung ships a [custom Emscripten SDK](https://developer.samsung.com/smarttv/develop/extension-libraries/webassembly/download.html). Test Rust ABI compatibility with that toolchain separately from upstream Emscripten. Verify [Tizen Sockets](https://developer.samsung.com/smarttv/develop/extension-libraries/webassembly/tizen-sockets-extension/tizen-sockets-extension.html), transport semantics and threads on the TV. An ordinary browser build cannot establish direct UDP support.
+
+Probe `has_emss` and `has_ultra_low_latency` following the [runtime feature guide](https://developer.samsung.com/smarttv/develop/extension-libraries/webassembly/tizen-wasm-player/using-tizen-wasm-player/using-advanced-player-features.html). Compare supported [WASM Player modes](https://developer.samsung.com/smarttv/develop/extension-libraries/webassembly/tizen-wasm-player/tizen-wasm-player-features.html). Low-latency playback requires application pacing, A/V synchronization and a stream without B-frames. Record the selected mode and observed picture settings.
